@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="header">
+    <h1>Angular Host Application</h1>
+    <p>This application is hosting the Copilot Studio Web Chat in the iframe below.</p>
+  </div>
+
+  <div class="chat-container">
+    <iframe [src]="chatUrl" title="Copilot Studio Web Chat"></iframe>
+  </div>
+
+  <div class="status-panel">
+    <h2>Event Listener Status</h2>
+    <div *ngIf="!trackedShipment" class="waiting">
+      <p>Waiting for the "Track Shipment" button to be clicked in the chat...</p>
+    </div>
+    
+    <div *ngIf="trackedShipment" class="received">
+      <h3>Success! Event Captured from Chat!</h3>
+      <p><strong>Shipment ID:</strong> {{ trackedShipment.shipmentId }}</p>
+      <p><strong>Location ID:</strong> {{ trackedShipment.locationId }}</p>
+    </div>
+  </div>
+</div>

@@ -1,8 +1,13 @@
 import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common'; 
+import { ChatWrapperComponent } from './chat-wrapper/chat-wrapper.component';
+
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [ CommonModule, 
+    ChatWrapperComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
